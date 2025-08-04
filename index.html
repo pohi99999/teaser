@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratégiai Fejlesztési Terület - Üllő | Befektetési Infografika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .stat-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        .stat-card p {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #1a202c;
+        }
+        .stat-card span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #718096;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .lang-btn {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            color: #4a5568;
+            background-color: transparent;
+            border: 2px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+        .lang-btn:hover {
+            background-color: #e2e8f0;
+        }
+        .lang-btn.active {
+            color: #003f5c;
+            border-color: #003f5c;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto px-4 md:px-8 max-w-6xl pt-4">
+        <div class="flex justify-end space-x-2">
+            <button id="lang-hu" class="lang-btn active">HU</button>
+            <button id="lang-en" class="lang-btn">EN</button>
+            <button id="lang-de" class="lang-btn">DE</button>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-6xl pt-0">
+
+        <header class="text-center mb-12">
+            <h1 id="main-title" class="text-4xl md:text-5xl font-black text-[#003f5c] mb-2"></h1>
+            <p id="main-subtitle" class="text-xl md:text-2xl text-[#7a5195] font-semibold"></p>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12">
+            <div class="stat-card bg-white p-6 rounded-xl shadow-lg text-center border-b-4 border-[#ffa600]">
+                <h3 data-lang="total_area"></h3>
+                <p>18 247 <span>m²</span></p>
+                <span data-lang="hectares"></span>
+            </div>
+            <div class="stat-card bg-white p-6 rounded-xl shadow-lg text-center border-b-4 border-[#ef5675]">
+                <h3 data-lang="offer_price"></h3>
+                <p>820M <span>HUF</span></p>
+                <span data-lang="market_value"></span>
+            </div>
+            <div class="stat-card bg-white p-6 rounded-xl shadow-lg text-center border-b-4 border-[#7a5195]">
+                <h3 data-lang="location"></h3>
+                <p>Üllő</p>
+                <span data-lang="m4_junction"></span>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-6 md:p-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 data-lang="opportunity_title" class="text-3xl font-bold text-[#003f5c] mb-4"></h2>
+                    <p data-lang="opportunity_desc" class="mb-4 text-gray-600"></p>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 data-lang="zoning_title" class="font-bold text-lg text-[#003f5c] mb-2"></h4>
+                        <p data-lang="zoning_desc" class="text-sm text-gray-700"></p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="plotCompositionChart"></canvas>
+                </div>
+            </div>
+            <p data-lang="plot_composition_note" class="text-center text-sm text-gray-500 mt-4"></p>
+        </section>
+
+        <section class="mb-12">
+            <h2 data-lang="features_title" class="text-3xl font-bold text-center text-[#003f5c] mb-8"></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#ff764a]">🛣️</div>
+                    <div>
+                        <h4 data-lang="feature_1_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_1_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#ef5675]">✈️</div>
+                    <div>
+                        <h4 data-lang="feature_2_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_2_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#bc5090]">🔌</div>
+                    <div>
+                        <h4 data-lang="feature_3_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_3_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#7a5195]">💧</div>
+                    <div>
+                        <h4 data-lang="feature_4_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_4_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#374c80]">🏢</div>
+                    <div>
+                        <h4 data-lang="feature_5_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_5_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex items-start space-x-4">
+                    <div class="feature-icon text-[#ffa600]">✅</div>
+                    <div>
+                        <h4 data-lang="feature_6_title" class="font-bold text-lg"></h4>
+                        <p data-lang="feature_6_desc" class="text-gray-600 text-sm"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-[#003f5c] text-white rounded-xl shadow-lg p-8 text-center">
+            <h2 data-lang="contact_title" class="text-3xl font-bold mb-2"></h2>
+            <p data-lang="contact_desc" class="mb-6 text-gray-300"></p>
+            <div>
+                <p class="font-bold text-xl">TÜSKEVÁR Kft.</p>
+                <p class="text-lg">Farkas Dezső</p>
+                <p class="text-lg">+36 30 927 2745</p>
+                <p class="text-lg">tuskevarkft.vors@gmail.com</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        const translations = {
+            hu: {
+                page_title: 'Stratégiai Fejlesztési Terület - Üllő | Befektetési Infografika',
+                main_title: 'Stratégiai Fejlesztési Terület Üllőn',
+                main_subtitle: 'Kivételes Befektetési Lehetőség a Logisztika Szívében',
+                total_area: 'Teljes Terület',
+                hectares: '(1.82 Hektár)',
+                offer_price: 'Ajánlati Ár',
+                market_value: '(Piaci érték alatt)',
+                location: 'Lokáció',
+                m4_junction: '(M4 Autópálya Csomópont)',
+                opportunity_title: 'A Lehetőség: Prémium Logisztikai Csomópont',
+                opportunity_desc: 'Ez a 1,8 hektáros fejlesztési terület Budapest egyik legdinamikusabban fejlődő logisztikai régiójában helyezkedik el. Közvetlen kapcsolata az M4-es autópályával és a Liszt Ferenc Repülőtér (5 km) közelsége páratlan logisztikai és kereskedelmi potenciált biztosít bármely vállalkozás számára.',
+                zoning_title: 'Övezeti Besorolás: Gksz-Sz2',
+                zoning_desc: 'Gazdasági, kereskedelmi és szolgáltató övezet, amely széleskörű fejlesztési lehetőségeket tesz lehetővé, ideértve a raktározást, logisztikai központokat és kereskedelmi egységeket.',
+                plot_composition_note: 'A teljes terület három, egybefüggő telekből áll, rugalmas fejlesztési lehetőséget kínálva.',
+                features_title: 'Befektetési Főbb Jellemzők',
+                feature_1_title: 'Kiváló Megközelíthetőség',
+                feature_1_desc: 'Közvetlen M4 autópálya és 404-es főút kapcsolat.',
+                feature_2_title: 'Repülőtér Közelsége',
+                feature_2_desc: 'Mindössze 5 km a Liszt Ferenc Nemzetközi Repülőtértől.',
+                feature_3_title: 'Teljes Közmű',
+                feature_3_desc: 'Dupla összközmű (víz, gáz, villany, csatorna).',
+                feature_4_title: 'Extra Kapacitás',
+                feature_4_desc: '2 db fúrt kút a területen a megnövekedett vízigényért.',
+                feature_5_title: 'Fejlett Környezet',
+                feature_5_desc: 'Spar, Rossmann, Auchan logisztikai központok a közelben.',
+                feature_6_title: 'Azonnal Fejleszthető',
+                feature_6_desc: 'Per-, igény- és tehermentes, tiszta tulajdoni lappal.',
+                contact_title: 'Érdekli a Lehetőség?',
+                contact_desc: 'Vegye fel velünk a kapcsolatot a részletes tájékoztatásért és a személyes bemutatóért.',
+                chart_label: 'Telek Terület (m²)'
+            },
+            en: {
+                page_title: 'Strategic Development Site - Üllő | Investment Infographic',
+                main_title: 'Strategic Development Site in Üllő',
+                main_subtitle: 'Exceptional Investment Opportunity in the Heart of Logistics',
+                total_area: 'Total Area',
+                hectares: '(1.82 Hectares)',
+                offer_price: 'Offer Price',
+                market_value: '(Below market value)',
+                location: 'Location',
+                m4_junction: '(M4 Motorway Junction)',
+                opportunity_title: 'The Opportunity: Premium Logistics Hub',
+                opportunity_desc: 'This 1.8-hectare development site is located in one of Budapest\'s most dynamically developing logistics regions. Its direct connection to the M4 motorway and proximity to Liszt Ferenc Airport (5 km) provide unparalleled logistics and commercial potential for any business.',
+                zoning_title: 'Zoning Classification: Gksz-Sz2',
+                zoning_desc: 'Economic, commercial, and service zone, allowing for a wide range of development opportunities, including warehousing, logistics centers, and commercial units.',
+                plot_composition_note: 'The total area consists of three contiguous plots, offering flexible development options.',
+                features_title: 'Key Investment Features',
+                feature_1_title: 'Excellent Accessibility',
+                feature_1_desc: 'Direct connection to M4 motorway and main road 404.',
+                feature_2_title: 'Airport Proximity',
+                feature_2_desc: 'Only 5 km from Budapest Liszt Ferenc International Airport.',
+                feature_3_title: 'Full Public Utilities',
+                feature_3_desc: 'Double public utility connections (water, gas, electricity, sewage).',
+                feature_4_title: 'Extra Capacity',
+                feature_4_desc: '2 drilled wells on site for increased water demand.',
+                feature_5_title: 'Developed Surroundings',
+                feature_5_desc: 'Near major companies like Spar, Rossmann, and Auchan logistics centers.',
+                feature_6_title: 'Immediately Developable',
+                feature_6_desc: 'Free of any liens and claims, with a clear title deed.',
+                contact_title: 'Interested in the Opportunity?',
+                contact_desc: 'Contact us for detailed information and a personal presentation.',
+                chart_label: 'Plot Area (m²)'
+            },
+            de: {
+                page_title: 'Strategischer Entwicklungsstandort - Üllő | Investitionsinfografik',
+                main_title: 'Strategischer Entwicklungsstandort in Üllő',
+                main_subtitle: 'Außergewöhnliche Investitionsmöglichkeit im Herzen der Logistik',
+                total_area: 'Gesamtfläche',
+                hectares: '(1.82 Hektar)',
+                offer_price: 'Angebotspreis',
+                market_value: '(Unter Marktwert)',
+                location: 'Standort',
+                m4_junction: '(Autobahnkreuz M4)',
+                opportunity_title: 'Die Gelegenheit: Premium-Logistikzentrum',
+                opportunity_desc: 'Dieses 1,8 Hektar große Entwicklungsgrundstück befindet sich in einer der dynamischsten Logistikregionen von Budapest. Die direkte Anbindung an die Autobahn M4 und die Nähe zum Flughafen Liszt Ferenc (5 km) bieten ein unvergleichliches logistisches und kommerzielles Potenzial für jedes Unternehmen.',
+                zoning_title: 'Flächenwidmung: Gksz-Sz2',
+                zoning_desc: 'Wirtschafts-, Handels- und Dienstleistungszone, die eine breite Palette von Entwicklungsmöglichkeiten wie Lagerhaltung, Logistikzentren und Gewerbeeinheiten ermöglicht.',
+                plot_composition_note: 'Die Gesamtfläche besteht aus drei zusammenhängenden Grundstücken und bietet flexible Entwicklungsmöglichkeiten.',
+                features_title: 'Wichtige Investitionsmerkmale',
+                feature_1_title: 'Hervorragende Erreichbarkeit',
+                feature_1_desc: 'Direkte Anbindung an die Autobahn M4 und die Hauptstraße 404.',
+                feature_2_title: 'Flughafennähe',
+                feature_2_desc: 'Nur 5 km vom internationalen Flughafen Budapest Liszt Ferenc entfernt.',
+                feature_3_title: 'Vollständige Versorgung',
+                feature_3_desc: 'Doppelte Versorgungsanschlüsse (Wasser, Gas, Strom, Kanalisation).',
+                feature_4_title: 'Zusätzliche Kapazität',
+                feature_4_desc: '2 gebohrte Brunnen auf dem Gelände für erhöhten Wasserbedarf.',
+                feature_5_title: 'Entwickelte Umgebung',
+                feature_5_desc: 'In der Nähe großer Unternehmen wie der Logistikzentren von Spar, Rossmann und Auchan.',
+                feature_6_title: 'Sofort bebaubar',
+                feature_6_desc: 'Frei von jeglichen Belastungen und Ansprüchen, mit einem sauberen Grundbuch.',
+                contact_title: 'Interessiert an der Gelegenheit?',
+                contact_desc: 'Kontaktieren Sie uns für detaillierte Informationen und eine persönliche Präsentation.',
+                chart_label: 'Grundstücksfläche (m²)'
+            }
+        };
+
+        let plotCompositionChart;
+        const plotCtx = document.getElementById('plotCompositionChart').getContext('2d');
+
+        function createChart(lang) {
+            if (plotCompositionChart) {
+                plotCompositionChart.destroy();
+            }
+
+            const plotData = {
+                labels: [
+                    'HRSZ 3633/2',
+                    'HRSZ 3634/3',
+                    'HRSZ 3635'
+                ],
+                datasets: [{
+                    label: translations[lang].chart_label,
+                    data: [9615, 6776, 1856],
+                    backgroundColor: ['#ff764a', '#ef5675', '#7a5195'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+
+            plotCompositionChart = new Chart(plotCtx, {
+                type: 'doughnut',
+                data: plotData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#4a5568',
+                                font: { size: 14 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    return Array.isArray(label) ? label.join(' ') : label;
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat(lang === 'hu' ? 'hu-HU' : (lang === 'de' ? 'de-DE' : 'en-US')).format(context.parsed) + ' m²';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function changeLanguage(lang) {
+            const langData = translations[lang];
+
+            document.title = langData.page_title;
+            document.getElementById('main-title').innerText = langData.main_title;
+            document.getElementById('main-subtitle').innerText = langData.main_subtitle;
+            
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (langData[key]) {
+                    el.innerText = langData[key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active');
+
+            createChart(lang);
+        }
+
+        document.getElementById('lang-hu').addEventListener('click', () => changeLanguage('hu'));
+        document.getElementById('lang-en').addEventListener('click', () => changeLanguage('en'));
+        document.getElementById('lang-de').addEventListener('click', () => changeLanguage('de'));
+
+        // Initial load
+        changeLanguage('hu');
+    </script>
+</body>
+</html>
